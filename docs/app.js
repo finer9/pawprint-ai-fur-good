@@ -498,7 +498,7 @@
       viewed_studio_preview: 1
     });
     document.getElementById("contextualAskCopy").innerHTML =
-      "<strong>Model 4 Contextual Recommendation:</strong> <em>" + ask.best.label + "</em> (expected net shelter impact $" + ask.best.expNetUsd.toFixed(3) + "/session). Select a simulated tier below:";
+      "<strong>Model 4 Contextual Recommendation:</strong> <em>" + ask.best.label.replace("Shelter Twin", "Shelter Support") + "</em> (expected net shelter impact $" + ask.best.expNetUsd.toFixed(3) + "/session). Select a simulated tier below:";
     document.querySelectorAll(".tier-btn").forEach((b) => {
       b.classList.toggle("recommended", Number(b.dataset.usd) === ask.best.gross_usd);
     });
