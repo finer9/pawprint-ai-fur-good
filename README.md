@@ -5,7 +5,7 @@
 
 - **Live Demo (Static GitHub Pages, $0/mo):** https://finer9.github.io/pawprint-ai-fur-good/
 - **Public Kaggle Notebook:** https://www.kaggle.com/code/joshuafiner/pawprint-ai-fur-good-4-client-side-models (source: `notebooks/petfinder_ai_fur_good_solution.ipynb`; trains, cross-validates, and exports all 4 models and plots; about 26s on local CPU, and the Kaggle run completed end to end)
-- **Demo Video (2:45, 1080p):** https://youtu.be/HEBS12tm_Co
+- **Demo Video (2:45, 1080p):** https://youtu.be/kCFK3aYAtWg
 - **License:** MIT (code) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (documentation)
 
 ## Overview
