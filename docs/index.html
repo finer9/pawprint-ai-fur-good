@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pawprint — AI Fur Good | Zero-Cost Client-Side ML for Animal Rescues</title>
+  <meta name="description" content="Pawprint turns verified daily rescue quests and an on-device Pet Portrait Studio into sustainable shelter funding at $0 hosting and $0 ML inference cost." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🐾</text></svg>" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">🐾</span>
+        <div>
+          <div class="brand-title">Pawprint <span class="badge-pill">AI Fur Good</span></div>
+          <div class="brand-sub">4 Client-Side ML Models · 79.6 KB Total · $0 Hosting &amp; Inference</div>
+        </div>
+      </div>
+      <div class="ledger-pill" id="globalLedgerPill" title="Simulated shelter ledger updated live by verified quests &amp; Portrait Studio">
+        <span class="dot-live"></span>
+        <span>Shelter Ledger (Simulated): <strong id="ledgerTotal">$14.25</strong></span>
+        <span class="sep">|</span>
+        <span>Blocked Bots: <strong id="ledgerBlocked">0</strong></span>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="eyebrow">PetFinder.my · AI Fur Good Entry · Static Client-Side ML</div>
+        <h1>Turn everyday pet love into <span class="accent">verified shelter funding</span> — at $0 ML cost.</h1>
+        <p class="hero-copy">
+          Pawprint runs four cross-validated machine learning models entirely inside your browser:
+          a <strong>calibrated long-stay priority ranker</strong>, a <strong>3-tier bot &amp; click-farm filter</strong>,
+          an <strong>on-device Pet Portrait Studio &amp; photo coach</strong>, and a <strong>contextual sponsor-ask &amp; unit-economics engine</strong>.
+        </p>
+        <div class="hero-kpis">
+          <div class="kpi"><div class="kpi-val">79.6 KB</div><div class="kpi-lbl">All 4 ML Models</div></div>
+          <div class="kpi"><div class="kpi-val">$0.00</div><div class="kpi-lbl">Server &amp; GPU Cost</div></div>
+          <div class="kpi"><div class="kpi-val">96.2%</div><div class="kpi-lbl">Base Shelter Margin</div></div>
+          <div class="kpi"><div class="kpi-val">94.1%</div><div class="kpi-lbl">Bot Leakage Blocked</div></div>
+        </div>
+      </div>
+      <div class="hero-status-card">
+        <div class="status-head">Live Browser ML Engine Status</div>
+        <div id="modelStatusList" class="status-list">Loading 4 exported JSON models…</div>
+        <div class="status-foot">All payments &amp; sponsor matches are clearly labeled simulations. Zero Kaggle dataset photos are redistributed.</div>
+      </div>
+    </div>
+  </section>
+
+  <nav class="tabbar" aria-label="Main application sections">
+    <div class="container tabbar-inner">
+      <button class="tab-btn active" data-tab="quests">1. Daily Rescue Quests</button>
+      <button class="tab-btn" data-tab="abuse">2. Bot &amp; Abuse Defense</button>
+      <button class="tab-btn" data-tab="studio">3. Pet Portrait Studio</button>
+      <button class="tab-btn" data-tab="impact">4. Shelter Impact &amp; $0 Cost</button>
+    </div>
+  </nav>
+
+  <main class="container main-wrap">
+    <!-- TAB 1: DAILY RESCUE QUESTS -->
+    <section id="tab-quests" class="tab-panel active">
+      <div class="section-head">
+        <div>
+          <h2>Daily Rescue Quests <span class="tag-award">Main Track + Community Engagement</span></h2>
+          <p>Shelter pets are ranked live in-browser by <strong>Model 1 (adoption_ranker.json, 30.5 KB, 5-Fold GroupKFold AUC 0.747, ECE 0.0066)</strong> so sponsor-matched quests focus 2.04× more effectively on long-stay pets most at risk of being overlooked.</p>
+        </div>
+        <div class="filter-row">
+          <button class="chip active" data-species="all">All Pets</button>
+          <button class="chip" data-species="1">Dogs</button>
+          <button class="chip" data-species="2">Cats</button>
+          <button class="btn-secondary" id="toggleCustomPetBtn">+ Score New Pet Profile</button>
+        </div>
+      </div>
+
+      <div id="customPetDrawer" class="card drawer hidden">
+        <h3>Test Model 1 Live on a Fresh Pet Profile</h3>
+        <form id="customPetForm" class="form-grid">
+          <label>Name <input type="text" name="Name" value="Santan" required /></label>
+          <label>Species <select name="Type"><option value="1">Dog</option><option value="2">Cat</option></select></label>
+          <label>Age (months) <input type="number" name="Age" value="48" min="0" max="240" /></label>
+          <label>Breed Type <select name="Mixed"><option value="1">Mixed / Local</option><option value="0">Purebred Proxy</option></select></label>
+          <label>Photos Count <input type="number" name="PhotoAmt" value="1" min="0" max="30" /></label>
+          <label>Adoption Fee (MYR) <input type="number" name="Fee" value="0" min="0" max="1000" /></label>
+          <label>Sterilized <select name="Sterilized"><option value="2">No</option><option value="1">Yes</option><option value="3">Unsure</option></select></label>
+          <label>Vaccinated <select name="Vaccinated"><option value="1">Yes</option><option value="2">No</option><option value="3">Unsure</option></select></label>
+          <label class="span-2">Description <input type="text" name="Description" value="Gentle senior rescue dog found wandering near shelter, calm and friendly, needs urgent foster or sponsor." /></label>
+          <div class="span-2 form-actions">
+            <button type="submit" class="btn-primary">Run Model 1 Inference &amp; Add to Feed</button>
+            <span id="customPetResult" class="inline-result"></span>
+          </div>
+        </form>
+      </div>
+
+      <div id="petGrid" class="pet-grid"></div>
+
+      <div class="card ledger-card">
+        <div class="ledger-card-head">
+          <h3>Live Shelter Care Ledger (Simulated Sponsor &amp; Studio Payouts)</h3>
+          <span class="muted">Every verified quest triggers Model 3 telemetry screening before unlocking $0.05 from simulated sponsor <em>KindPaws Pet Nutrition</em>.</span>
+        </div>
+        <div id="ledgerLog" class="ledger-log"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: BOT & ABUSE DEFENSE INSPECTOR -->
+    <section id="tab-abuse" class="tab-panel">
+      <div class="section-head">
+        <div>
+          <h2>Live Bot &amp; Abuse Defense Inspector <span class="tag-award">Community Engagement $5K Award</span></h2>
+          <p>Sponsor-funded micro-donations fail if click-farms or scripts drain the pool. <strong>Model 3 (abuse_filter.json, 25.0 KB, 5-Fold AUC 0.991, LOAO 0.933–1.000)</strong> scores real browser telemetry into a 3-tier policy: <strong>Pass</strong>, <strong>1-Tap Paw Step-Up</strong>, or <strong>Hard Block</strong> (blocking 94.1% of leakage at 0.99% hard human FPR).</p>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="card">
+          <h3>1. Your Live Browser Telemetry (Real-Time)</h3>
+          <p class="muted">Move your cursor, scroll, and click around — Model 3 scores your actual session features live with zero server calls.</p>
+          <div class="gauge-box">
+            <div class="gauge-row">
+              <span>Bot Risk Probability</span>
+              <strong id="abuseProbText">0.0%</strong>
+            </div>
+            <div class="bar-track"><div id="abuseBar" class="bar-fill" style="width: 4%"></div></div>
+            <div class="decision-banner" id="abuseDecisionBanner">TIER 1 · VERIFIED HUMAN PASS</div>
+          </div>
+          <div id="telemetryGrid" class="telemetry-grid"></div>
+          <!-- Hidden honeypot input (never filled by real humans) -->
+          <input type="text" id="honeypotField" name="website_url_hp" autocomplete="off" tabindex="-1" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0;" />
+        </div>
+
+        <div class="card">
+          <h3>2. Simulate Adversarial Traffic (Judge Sandbox)</h3>
+          <p class="muted">Test how Model 3 handles legitimate power users versus four realistic bot &amp; click-farm archetypes:</p>
+          <div class="sim-btn-grid">
+            <button class="sim-btn" data-sim="human_engaged">Organic Desktop Human</button>
+            <button class="sim-btn" data-sim="human_fast">Fast Repeat Player (Human)</button>
+            <button class="sim-btn danger" data-sim="bot_headless">Headless Scripted Bot</button>
+            <button class="sim-btn danger" data-sim="bot_clickfarm">Click-Farm Burst Farmer</button>
+            <button class="sim-btn danger" data-sim="bot_replay">API / DOM Replay Spoofer</button>
+            <button class="sim-btn warn" data-sim="bot_stealth">Stealth Slow-Drip Bot</button>
+          </div>
+          <div class="sim-result-box" id="simResultBox">
+            <div class="sim-result-title">Click any scenario above to run live Model 3 inference &amp; test sponsor-claim protection.</div>
+          </div>
+          <div class="mini-stats-row">
+            <div><span class="muted">Simulated Attacks Blocked</span><strong id="simBlockedCount">0</strong></div>
+            <div><span class="muted">Sponsor Budget Saved</span><strong id="simSavedUsd">$0.00</strong></div>
+            <div><span class="muted">Step-Up Challenges Issued</span><strong id="simStepupCount">0</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: PET PORTRAIT STUDIO -->
+    <section id="tab-studio" class="tab-panel">
+      <div class="section-head">
+        <div>
+          <h2>Pet Portrait Studio &amp; Photo Coach <span class="tag-award">Premium Feature $5K Award</span></h2>
+          <p>Pet owners upload a photo of their own pet (or try a sample). <strong>Model 2 (pawpularity_scorer.json, 19.9 KB)</strong> extracts 68 visual features on an HTML5 Canvas in &lt;50 ms at $0 GPU cost, delivers data-backed photo coaching, applies 1-click Studio portrait enhancement, and pairs the owner with a shelter pet twin via <strong>Model 4's contextual ask policy</strong>.</p>
+        </div>
+      </div>
+
+      <div class="studio-grid">
+        <div class="card">
+          <h3>Upload Your Pet Photo or Pick a Sample</h3>
+          <div class="upload-row">
+            <label class="upload-label">
+              <input type="file" id="photoUploadInput" accept="image/*" />
+              <span>📷 Upload Pet Photo (Runs 100% Locally)</span>
+            </label>
+            <button class="btn-secondary" id="enhanceToggleBtn">✨ Apply Studio Portrait Boost</button>
+            <button class="btn-primary" id="downloadCardBtn">⬇ Download Portrait Card</button>
+          </div>
+          <div class="sample-strip" id="sampleStrip"></div>
+          <div class="canvas-wrap">
+            <canvas id="studioCanvas" width="640" height="760"></canvas>
+          </div>
+          <div class="studio-caption">
+            <label>Card Title <input type="text" id="cardTitleInput" value="Kopi · Pawprint Studio Portrait" /></label>
+            <label>Preset
+              <select id="studioPresetSelect">
+                <option value="original">Original (Unedited)</option>
+                <option value="warm_bokeh">Studio Warm Daylight + Soft Bokeh</option>
+                <option value="crisp_adopt">Bright Adoption Card Boost</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Live Model 2 Pawpularity Analysis</h3>
+          <div class="score-hero">
+            <div class="score-circle">
+              <span id="pawScoreVal">--</span>
+              <small>/ 100</small>
+            </div>
+            <div>
+              <div class="score-meta" id="pawPercentileText">Select or upload a photo to score</div>
+              <div class="muted" id="pawLatencyText">68 HTML5 Canvas features · Ridge + 90-tree LightGBM blend</div>
+              <div id="pawBoostDelta" class="boost-pill hidden"></div>
+            </div>
+          </div>
+
+          <h4 class="subhead">Data-Backed Photo Coaching Tips</h4>
+          <div id="coachingList" class="coaching-list"></div>
+
+          <div class="premium-box">
+            <div class="premium-head">
+              <strong>Support a Lookalike Shelter Twin</strong>
+              <span class="badge-sim">Simulated Checkout</span>
+            </div>
+            <p class="muted" id="contextualAskCopy">Model 4's contextual policy recommends the highest-impact way to unlock your high-res portrait card &amp; fund shelter care:</p>
+            <div class="tier-row" id="studioTierRow">
+              <button class="tier-btn" data-usd="2" data-label="Studio Card ($2)">$2 Studio Card</button>
+              <button class="tier-btn recommended" data-usd="3" data-label="Studio HD ($3)">$3 Studio HD ★</button>
+              <button class="tier-btn" data-usd="5" data-label="Studio + Shelter Twin ($5)">$5 + Shelter Twin</button>
+            </div>
+            <div id="checkoutFeedback" class="checkout-feedback"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: SHELTER IMPACT & $0-COST ARCHITECTURE -->
+    <section id="tab-impact" class="tab-panel">
+      <div class="section-head">
+        <div>
+          <h2>Shelter Impact &amp; $0-Cost Architecture <span class="tag-award">Budget Deployment $5K Award</span></h2>
+          <p>Interactive unit-economics model powered by <strong>Model 4 (impact_simulator.json, 4.2 KB)</strong> plus live in-browser ML latency benchmarking and verified Phase 2 cross-validation charts.</p>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="card">
+          <h3>Interactive Unit-Economics Calculator</h3>
+          <p class="muted">Adjust traffic and conversion assumptions (benchmark-grounded simulations; no fabricated guarantees).</p>
+          <div class="slider-group">
+            <label>Monthly Active Users (MAU): <strong id="valMau">1,000</strong>
+              <input type="range" id="slMau" min="500" max="20000" step="500" value="1000" />
+            </label>
+            <label>Avg. Verified Quests / MAU / Month: <strong id="valQuests">5.0</strong>
+              <input type="range" id="slQuests" min="1" max="12" step="0.5" value="5" />
+            </label>
+            <label>Sponsor Payout / Verified Quest ($): <strong id="valSponsor">$0.05</strong>
+              <input type="range" id="slSponsor" min="0.02" max="0.10" step="0.01" value="0.05" />
+            </label>
+            <label>Bot Traffic Share Attempted (%): <strong id="valBot">25%</strong>
+              <input type="range" id="slBot" min="5" max="50" step="5" value="25" />
+            </label>
+            <label>Portrait Studio Paid Conversion (%): <strong id="valConv">3.5%</strong>
+              <input type="range" id="slConv" min="1.0" max="8.0" step="0.5" value="3.5" />
+            </label>
+          </div>
+          <div class="econ-summary-grid" id="econSummaryGrid"></div>
+        </div>
+
+        <div class="card">
+          <h3>Live Browser ML Benchmark &amp; Cost Comparison</h3>
+          <p class="muted">Verify zero-server inference speed directly on your own CPU:</p>
+          <button class="btn-primary" id="runBenchBtn">⚡ Run 1,000x Live Browser Inference Benchmark</button>
+          <div id="benchResult" class="bench-box">Click to execute 1,000 real inferences across Models 1, 2, and 3 in your browser.</div>
+
+          <h4 class="subhead">Operating Cost per 1,000 MAU: Pawprint vs. Cloud API</h4>
+          <table class="clean-table">
+            <thead>
+              <tr><th>Line Item</th><th>Pawprint (Static + Browser ML)</th><th>Cloud LLM / Vision API</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Static Hosting (GitHub / CF Pages)</td><td><strong>$0.00</strong></td><td>$15.00</td></tr>
+              <tr><td>ML Inference (4 Models)</td><td><strong>$0.00</strong> (client CPU)</td><td>$70.00</td></tr>
+              <tr><td>Payment Fees (Stripe 2.9%+$0.30)</td><td id="tblStripe">$13.75</td><td id="tblStripeCloud">$13.75</td></tr>
+              <tr><td><strong>Net Margin to Shelters</strong></td><td><strong class="good-text" id="tblMarginPaw">96.2%</strong></td><td id="tblMarginCloud">72.5%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card plots-card">
+        <h3>Verified Phase 2 Cross-Validation &amp; Off-Policy Evaluation Charts</h3>
+        <div class="plots-grid">
+          <figure><img src="plots/model1_adoption_eval.png" alt="Model 1 Adoption Ranker ROC, Calibration, and Top-K Lift" /><figcaption>Model 1: 5-Fold GroupKFold ROC (0.747), Platt Calibration (ECE 0.0066), Top-20% Lift (2.04×)</figcaption></figure>
+          <figure><img src="plots/model2_pawpularity_eval.png" alt="Model 2 Pawpularity RMSE and Coaching Lifts" /><figcaption>Model 2: 5-Fold CV RMSE (20.471 vs 20.591 baseline) &amp; Empirical Photo Coaching Lifts</figcaption></figure>
+          <figure><img src="plots/model3_abuse_eval.png" alt="Model 3 Bot Defense ROC and 3-Tier Policy" /><figcaption>Model 3: Bot Defense ROC (0.991) &amp; 3-Tier Policy across 7 Traffic Archetypes</figcaption></figure>
+          <figure><img src="plots/model4_economics_eval.png" alt="Model 4 Off-Policy Evaluation and Unit Economics" /><figcaption>Model 4: IPS/DR Off-Policy Evaluation ($0.1556/session) &amp; Shelter Net Margin per 1,000 MAU</figcaption></figure>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Quest / Step-Up Modal -->
+  <div id="modalBackdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <button class="modal-close" id="modalCloseBtn" aria-label="Close modal">×</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div><strong>Pawprint — AI Fur Good</strong> · Created by Joshua Finer (MIT License) · 100% Static Client-Side ML</div>
+      <div class="muted">Simulated sponsor &amp; checkout hooks clearly labeled · Sample portraits are original AI-generated demo images (zero Kaggle dataset photos redistributed).</div>
+    </div>
+  </footer>
+
+  <script src="ml-engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

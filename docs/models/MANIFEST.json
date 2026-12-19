@@ -1,0 +1,72 @@
+{
+  "project": "Pawprint - PetFinder.my AI Fur Good",
+  "generated_at_et": "2026-12-18 19:42:46 EST",
+  "total_model_bytes": 81481,
+  "models": [
+    {
+      "name": "adoption_ranker",
+      "path": "models/adoption_ranker.json",
+      "bytes": 31264,
+      "kb": 30.53,
+      "metrics": {
+        "cv_scheme": "5-fold StratifiedGroupKFold (RescuerID)",
+        "roc_auc": 0.747,
+        "pr_auc": 0.5274,
+        "brier": 0.1699,
+        "ece": 0.0066,
+        "top20_lift": 2.04,
+        "parity_max_abs_err": 7.5e-05
+      }
+    },
+    {
+      "name": "pawpularity_scorer",
+      "path": "models/pawpularity_scorer.json",
+      "bytes": 20330,
+      "kb": 19.85,
+      "metrics": {
+        "cv_scheme": "5-fold StratifiedKFold (decile-binned Pawpularity)",
+        "canvas_blend_rmse": 20.4711,
+        "canvas_blend_r2": 0.0116,
+        "baseline_rmse": 20.5912,
+        "top_coaching_lift_pts": 2.43,
+        "parity_max_abs_err": 0.07156
+      }
+    },
+    {
+      "name": "abuse_filter",
+      "path": "models/abuse_filter.json",
+      "bytes": 25618,
+      "kb": 25.02,
+      "metrics": {
+        "cv_scheme": "5-fold StratifiedKFold + LOAO unseen-attack",
+        "roc_auc": 0.9913,
+        "pr_auc": 0.9816,
+        "fpr_at_95_recall": 0.0484,
+        "recall_at_1pct_fpr": 0.8576,
+        "tiered_leakage_blocked_pct": 94.06,
+        "human_hard_fp_pct": 0.99,
+        "parity_max_abs_err": 5e-06
+      }
+    },
+    {
+      "name": "impact_simulator",
+      "path": "models/impact_simulator.json",
+      "bytes": 4269,
+      "kb": 4.17,
+      "metrics": {
+        "ope_method": "5-fold Cross-Fitted IPS & Doubly Robust (DR)",
+        "dr_net_usd_per_session": 0.1556,
+        "random_baseline_dr_usd": 0.0814,
+        "base_1000_mau_net_usd": 345.78,
+        "base_net_margin_pct": 96.2
+      }
+    }
+  ],
+  "plots": [
+    "model1_adoption_eval.png",
+    "model2_pawpularity_eval.png",
+    "model3_abuse_eval.png",
+    "model4_economics_eval.png"
+  ],
+  "total_model_kb": 79.57
+}
