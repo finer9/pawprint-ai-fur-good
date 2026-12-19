@@ -67,7 +67,7 @@
       <div class="section-head">
         <div>
           <h2>Daily Rescue Quests <span class="tag-award">Main Track + Community Engagement</span></h2>
-          <p>Shelter pets are ranked live in-browser by <strong>Model 1 (adoption_ranker.json, 30.5 KB, 5-Fold GroupKFold AUC 0.747, ECE 0.0066)</strong> so sponsor-matched quests focus 2.04× more effectively on long-stay pets most at risk of being overlooked.</p>
+          <p>Shelter pets are ranked live in-browser by <strong>Model 1 (adoption_ranker.json, 30.5 KB, 5-Fold GroupKFold AUC 0.747, ECE 0.0066)</strong> so the top 20% of pets it prioritizes contain 2.04× the share of long-stay pets found by random selection.</p>
         </div>
         <div class="filter-row">
           <button class="chip active" data-species="all">All Pets</button>
@@ -112,21 +112,21 @@
       <div class="section-head">
         <div>
           <h2>Live Bot &amp; Abuse Defense Inspector <span class="tag-award">Community Engagement $5K Award</span></h2>
-          <p>Sponsor-funded micro-donations fail if click-farms or scripts drain the pool. <strong>Model 3 (abuse_filter.json, 25.0 KB, 5-Fold AUC 0.991, LOAO 0.933–1.000)</strong> scores real browser telemetry into a 3-tier policy: <strong>Pass</strong>, <strong>1-Tap Paw Step-Up</strong>, or <strong>Hard Block</strong> (blocking 94.1% of leakage at 0.99% hard human FPR).</p>
+          <p>Sponsor-funded micro-donations fail if click-farms or scripts drain the pool. <strong>Model 3 (abuse_filter.json, 25.0 KB, 5-Fold AUC 0.991, LOAO 0.933–1.000)</strong> scores real browser telemetry into a 3-tier policy: <strong>Pass</strong>, <strong>1-Tap Paw Step-Up</strong>, or <strong>Hard Block</strong> (on a synthetic benchmark, hard blocks stop 85.7% of bot claims and 94.1% counting modeled step-up outcomes, at 0.99% hard human false-block rate).</p>
         </div>
       </div>
 
       <div class="two-col">
         <div class="card">
           <h3>1. Your Live Browser Telemetry (Real-Time)</h3>
-          <p class="muted">Move your cursor, scroll, and click around — Model 3 scores your actual session features live with zero server calls.</p>
+          <p class="muted">Move your cursor, scroll, and click around — Model 3 scores your session's browser telemetry live with zero server calls and shows a demo risk score.</p>
           <div class="gauge-box">
             <div class="gauge-row">
-              <span>Bot Risk Probability</span>
+              <span>Demo Bot Risk Score</span>
               <strong id="abuseProbText">0.0%</strong>
             </div>
             <div class="bar-track"><div id="abuseBar" class="bar-fill" style="width: 4%"></div></div>
-            <div class="decision-banner" id="abuseDecisionBanner">TIER 1 · VERIFIED HUMAN PASS</div>
+            <div class="decision-banner" id="abuseDecisionBanner">TIER 1 · PASSED DEMO RISK SCREEN</div>
           </div>
           <div id="telemetryGrid" class="telemetry-grid"></div>
           <!-- Hidden honeypot input (never filled by real humans) -->
@@ -161,7 +161,7 @@
       <div class="section-head">
         <div>
           <h2>Pet Portrait Studio &amp; Photo Coach <span class="tag-award">Premium Feature $5K Award</span></h2>
-          <p>Pet owners upload a photo of their own pet (or try a sample). <strong>Model 2 (pawpularity_scorer.json, 19.9 KB)</strong> extracts 68 visual features on an HTML5 Canvas in &lt;50 ms at $0 GPU cost, delivers data-backed photo coaching, applies 1-click Studio portrait enhancement, and pairs the owner with a shelter pet twin via <strong>Model 4's contextual ask policy</strong>.</p>
+          <p>Pet owners upload a photo of their own pet (or try a sample). <strong>Model 2 (pawpularity_scorer.json, 19.9 KB)</strong> extracts 68 visual features on an HTML5 Canvas in &lt;50 ms at $0 GPU cost, delivers data-backed photo coaching, applies 1-click Studio portrait enhancement, and then offers a simulated <strong>$2–$5</strong> donation to shelter care, with the suggested tier chosen by <strong>Model 4's contextual ask policy</strong>.</p>
         </div>
       </div>
 
@@ -211,14 +211,14 @@
 
           <div class="premium-box">
             <div class="premium-head">
-              <strong>Support a Lookalike Shelter Twin</strong>
+              <strong>Support Shelter Care (Simulated Donation)</strong>
               <span class="badge-sim">Simulated Checkout</span>
             </div>
-            <p class="muted" id="contextualAskCopy">Model 4's contextual policy recommends the highest-impact way to unlock your high-res portrait card &amp; fund shelter care:</p>
+            <p class="muted" id="contextualAskCopy">Model 4's contextual policy recommends the highest-impact way to choose your simulated donation tier and download your portrait card:</p>
             <div class="tier-row" id="studioTierRow">
               <button class="tier-btn" data-usd="2" data-label="Studio Card ($2)">$2 Studio Card</button>
               <button class="tier-btn recommended" data-usd="3" data-label="Studio HD ($3)">$3 Studio HD ★</button>
-              <button class="tier-btn" data-usd="5" data-label="Studio + Shelter Twin ($5)">$5 + Shelter Twin</button>
+              <button class="tier-btn" data-usd="5" data-label="Studio + Shelter Support ($5)">$5 + Shelter Support</button>
             </div>
             <div id="checkoutFeedback" class="checkout-feedback"></div>
           </div>
@@ -273,7 +273,7 @@
             <tbody>
               <tr><td>Static Hosting (GitHub / CF Pages)</td><td><strong>$0.00</strong></td><td>$15.00</td></tr>
               <tr><td>ML Inference (4 Models)</td><td><strong>$0.00</strong> (client CPU)</td><td>$70.00</td></tr>
-              <tr><td>Payment Fees (Stripe 2.9%+$0.30)</td><td id="tblStripe">$13.75</td><td id="tblStripeCloud">$13.75</td></tr>
+              <tr><td>Est. Payment Fees (2.9% + $0.30)</td><td id="tblStripe">$13.75</td><td id="tblStripeCloud">$13.75</td></tr>
               <tr><td><strong>Net Margin to Shelters</strong></td><td><strong class="good-text" id="tblMarginPaw">96.2%</strong></td><td id="tblMarginCloud">72.5%</td></tr>
             </tbody>
           </table>

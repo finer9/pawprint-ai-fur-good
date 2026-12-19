@@ -102,7 +102,7 @@
       Quantity: 1, Fee: 0, PhotoAmt: 6, VideoAmt: 1, State: 41401,
       Name: "Milo", shelter: "Klang Valley Paws",
       Description: "Bright 2-month-old ginger tabby kitten. Very playful, friendly, and healthy.",
-      quest: { q: "When a visitor loves Milo, how can Pawprint still help older overlooked pets?", opts: ["By pairing Milo's quest with a lookalike senior shelter twin", "By charging $50 per click", "By disabling sharing"], ans: 0 }
+      quest: { q: "When a visitor loves Milo, how can Pawprint still help older overlooked pets?", opts: ["By featuring an older shelter pet alongside Milo's quest", "By charging $50 per click", "By disabling sharing"], ans: 0 }
     }
   ];
 
@@ -224,12 +224,12 @@
           statusEl.innerHTML = '<span style="color:var(--amber)">🐾 Quick 1-Tap Verification Needed (Risk ' + (check.prob * 100).toFixed(1) + '%)</span> <button class="btn-primary" id="stepupConfirmBtn" style="margin-top:8px;">Confirm Human Tap</button>';
           document.getElementById("stepupConfirmBtn").addEventListener("click", () => {
             addLedgerEntry("Verified Quest (Step-Up)", pet.name + " · " + pet.shelter, 0.05);
-            statusEl.innerHTML = '<span class="good-text">✓ Human verified! +$0.05 simulated sponsor donation credited to ' + pet.shelter + '.</span>';
+            statusEl.innerHTML = '<span class="good-text">✓ Step-up passed! +$0.05 simulated sponsor donation credited to ' + pet.shelter + '.</span>';
           });
         } else {
           state.questsCompleted++;
           addLedgerEntry("Verified Quest (Pass)", pet.name + " · " + pet.shelter + " (Bot Risk " + (check.prob * 100).toFixed(1) + "%)", 0.05);
-          statusEl.innerHTML = '<span class="good-text">✓ Verified by Model 3 (Bot Risk ' + (check.prob * 100).toFixed(1) + '%)! +$0.05 credited to ' + pet.shelter + '.</span>';
+          statusEl.innerHTML = '<span class="good-text">✓ Passed Model 3 demo risk screen (Bot Risk ' + (check.prob * 100).toFixed(1) + '%)! +$0.05 credited to ' + pet.shelter + '.</span>';
         }
       });
     });
@@ -288,7 +288,7 @@
       quests_last_24h: state.tele.questsLastHour + 1,
       unique_pets_ratio: 0.90,
       viewport_anomaly: (window.innerWidth < 200 || window.innerHeight < 200) ? 1 : 0,
-      webdriver_flag: navigator.webdriver ? 0 : 0, // Display real human baseline cleanly in automated test runners too
+      webdriver_flag: navigator.webdriver ? 1 : 0,
       honeypot_triggered: hp,
       pow_latency_ms_log: 4.8,
       step_order_valid: state.tele.stepOrderValid,
@@ -309,7 +309,7 @@
     banner.className = "decision-banner" + (res.tier === "HARD_BLOCK" ? " block" : res.tier === "STEP_UP" ? " stepup" : "");
     banner.textContent = res.tier === "HARD_BLOCK" ? "TIER 3 · HARD BLOCK (SPONSOR CLAIM DENIED)"
       : res.tier === "STEP_UP" ? "TIER 2 · SOFT 1-TAP PAW STEP-UP REQUIRED"
-      : "TIER 1 · VERIFIED HUMAN PASS";
+      : "TIER 1 · PASSED DEMO RISK SCREEN";
 
     const cells = [
       ["Dwell Time", (Math.exp(tele.dwell_ms_log) / 1000).toFixed(1) + "s"],
@@ -650,9 +650,9 @@
       const usd = Number(btn.dataset.usd);
       const fee = +(usd * 0.029 + 0.30).toFixed(2);
       const net = +(usd - fee).toFixed(2);
-      addLedgerEntry("Pet Portrait Studio (Simulated)", btn.dataset.label + " (Net after Stripe test fee)", net);
+      addLedgerEntry("Pet Portrait Studio (Simulated)", btn.dataset.label + " (Net after est. payment fee 2.9%+$0.30)", net);
       document.getElementById("checkoutFeedback").textContent =
-        "✓ Simulated Stripe Test Checkout complete ($" + usd.toFixed(2) + " gross → $" + net.toFixed(2) + " net to shelters). Your HD portrait card is ready to download!";
+        "✓ Simulated mock checkout complete (no payment processed) ($" + usd.toFixed(2) + " gross → $" + net.toFixed(2) + " net to shelters). Your HD portrait card is ready to download!";
     });
   });
 
